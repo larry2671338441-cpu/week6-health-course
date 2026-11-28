@@ -4,212 +4,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第六周｜个人网络健康信息查询协议</title>
+<title>第六周｜我的健康信息查询协议</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:"Microsoft YaHei",sans-serif;background:#f3f6ef;color:#30463d}
-header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e4eadf}
-.logo{font-weight:bold;color:#527c61}
-button{border:0;border-radius:12px;padding:12px 20px;background:#648c70;color:white;cursor:pointer;font-size:15px}
-button:hover{background:#496f55}
-button.secondary{background:#e8efe7;color:#496b53}
-.container{max-width:920px;margin:35px auto;padding:0 18px}
-.progress{height:8px;background:#e0e9df;border-radius:20px;margin:15px 0 28px;overflow:hidden}
-#bar{height:100%;width:0;background:#83aa82;transition:.4s}
-.panel{background:white;border-radius:22px;padding:35px;box-shadow:0 8px 30px #506d5010;min-height:440px}
-h1{font-size:30px;line-height:1.5}
-h2{font-size:24px;color:#52765d}
-p{line-height:1.9;color:#65756b}
-.tag{display:inline-block;background:#edf4e9;color:#63866a;padding:7px 13px;border-radius:20px;font-size:13px}
-.character{font-size:65px;animation:bob 2s infinite ease-in-out;text-align:center}
-@keyframes bob{50%{transform:translateY(-9px)}}
-.guide{background:#f1f6ee;border-radius:16px;padding:15px;margin:20px 0;line-height:1.8}
+body{margin:0;background:#f3f5ef;color:#30463d;font-family:"Microsoft YaHei",sans-serif}
+header{height:65px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #e8eee5}
+.logo{font-weight:bold;color:#557c61;letter-spacing:1px}
+button{border:0;border-radius:12px;padding:12px 20px;background:#668d70;color:white;font-size:15px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);background:#4f7459}
+button.light{background:#eaf1e8;color:#55745d}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:980px;margin:35px auto;padding:0 18px}
+.topline{display:flex;justify-content:space-between;color:#809184;font-size:13px}
+.progress{height:7px;background:#e1e9df;border-radius:20px;margin:13px 0 25px;overflow:hidden}
+#bar{height:100%;width:0;background:#82a985;transition:.5s}
+.card{background:white;border-radius:24px;padding:32px;min-height:570px;box-shadow:0 12px 40px #52694c12}
+.page{display:none;animation:enter .5s ease}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:34px;line-height:1.45;color:#294c3c}
+h2{font-size:25px;color:#426b51}
+p{line-height:1.9;color:#65766b}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#77977b}
+.guide{padding:16px 19px;background:#eff5ed;border-radius:15px;line-height:1.9;margin:20px 0;color:#526b58}
+.scene{height:275px;border-radius:20px;position:relative;overflow:hidden;margin:20px 0;display:flex;align-items:center;justify-content:center}
+.night{background:linear-gradient(180deg,#17263e,#394c61 65%,#66746f)}
+.day{background:linear-gradient(180deg,#d9e8e4,#a9c5b7 65%,#839b83)}
+.study{background:linear-gradient(180deg,#e9d8bd,#c3a78a 65%,#806d5d)}
+.moon{position:absolute;right:13%;top:24px;width:55px;height:55px;border-radius:50%;background:#fff0c8;box-shadow:0 0 40px #fff3bf99}
+.window{position:absolute;right:8%;top:30px;width:145px;height:135px;border:7px solid #34465a;border-radius:9px;background:#243953}
+.window:before{content:"";position:absolute;left:50%;height:100%;border-left:4px solid #34465a}
+.window:after{content:"";position:absolute;top:50%;width:100%;border-top:4px solid #34465a}
+.bed{position:absolute;bottom:0;left:0;width:100%;height:60px;background:#354b50}
+.person{position:absolute;bottom:43px;left:36%;width:78px;height:135px;animation:breathe 3s infinite ease-in-out}
+.head{position:absolute;top:0;left:17px;width:48px;height:53px;border-radius:48% 48% 42% 42%;background:#e7b995}
+.hair{position:absolute;top:-5px;left:13px;width:57px;height:33px;border-radius:50% 50% 15% 15%;background:#493a35}
+.bodyshape{position:absolute;bottom:0;left:0;width:80px;height:83px;border-radius:35px 35px 8px 8px;background:#8ba89a}
+.phone{position:absolute;bottom:50px;left:56%;width:28px;height:48px;background:#1d252c;border:3px solid #9db1ad;border-radius:7px;transform:rotate(-12deg);animation:glow 2s infinite}
+.phone:after{content:"";position:absolute;inset:5px;background:#a5c7bb;border-radius:2px}
+@keyframes breathe{50%{transform:translateY(-4px)}}
+@keyframes glow{50%{box-shadow:0 0 22px #b5d8c8}}
+.heart{font-size:68px;animation:beat 1.1s infinite;z-index:2}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.desk{position:absolute;bottom:35px;width:65%;height:16px;background:#765c49;border-radius:5px}
+.lamp{position:absolute;top:28px;right:22%;font-size:65px;animation:sway 3s infinite}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.books{position:absolute;bottom:51px;left:27%;font-size:43px}
+.student{position:absolute;bottom:50px;right:32%;font-size:95px;animation:breathe 3s infinite}
+.scene-label{position:absolute;left:18px;top:16px;color:#fff;background:#0004;padding:7px 12px;border-radius:20px;font-size:12px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.option{border:1px solid #dce7dc;border-radius:13px;padding:15px;cursor:pointer;background:white}
-.option.selected{background:#eaf3e8;border:2px solid #78a17a}
-input,textarea,select{width:100%;padding:13px;border:1px solid #dce5dc;border-radius:10px;margin:8px 0 17px;font:inherit}
-textarea{min-height:85px}
-label{font-size:14px;color:#52675a}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
-.small{font-size:13px;color:#89968d}
-.result{background:#f2f6ef;padding:18px;border-radius:14px;line-height:1.9}
-.hidden{display:none}
-footer{text-align:center;color:#91a094;font-size:12px;padding:25px}
-@media(max-width:600px){.panel{padding:22px}.options{grid-template-columns:1fr}h1{font-size:24px}}
+.option{border:1px solid #dce6dc;padding:17px;border-radius:14px;cursor:pointer;transition:.2s;background:white;line-height:1.7}
+.option:hover{border-color:#82a985;transform:translateY(-2px)}
+.option.chosen{border:2px solid #729978;background:#eff6ed}
+.feedback{display:none;padding:17px;border-radius:14px;background:#f0f5ec;line-height:1.9;margin:16px 0}
+.feedback.show{display:block;animation:enter .4s}
+input,textarea{width:100%;padding:13px;border:1px solid #dce5dc;border-radius:10px;margin:8px 0 17px;font:inherit}
+textarea{min-height:75px}
+label{font-size:14px;color:#53695a}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.small{font-size:12px;color:#91a096}
+.center{text-align:center}
+.bigicon{font-size:75px;animation:breathe 2.5s infinite}
+.result{padding:18px;background:#f1f6ee;border-radius:14px;line-height:2}
+footer{text-align:center;padding:25px;color:#9aa69c;font-size:12px}
+@media(max-width:600px){.card{padding:20px}.options{grid-template-columns:1fr}h1{font-size:27px}.scene{height:220px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">🌿 HEALTH & YOU</div>
-<div>
-<button class="secondary" onclick="speak()">🔊 语音朗读</button>
-</div>
+<button class="light" onclick="readPage()">🔊 语音陪伴</button>
 </header>
 
-<div class="container">
-<div class="tag">网络疑病症 · 第六周课程</div>
+<main>
+<div class="topline"><span>网络疑病症 · 第六周互动课程</span><span id="step">01 / 06</span></div>
 <div class="progress"><div id="bar"></div></div>
-<div class="small" id="stepText">第 1 / 7 关</div>
 
-<div class="panel">
-<section class="page" id="p0">
-<div class="character">🌱</div>
+<div class="card">
+
+<!-- 首页 -->
+<section class="page active" id="p0">
+<div class="eyebrow">YOUR HEALTH, YOUR CHOICE</div>
+<div class="center bigicon">🌱</div>
 <h1>把健康信息的主动权，<br>重新交还给自己。</h1>
-<p>欢迎来到第六周课程：制定个人网络健康信息查询协议。</p>
-<div class="guide">你好！这一次，我不替你做决定，而是陪你一起找到适合自己的信息查询方式。我们将把前五周学到的知识，转化为一份真正属于你的行动计划。</div>
-<p>准备好了吗？让我们开始吧。</p>
+<p>第六周：制定个人网络健康信息查询协议</p>
+<div class="guide">欢迎你来到这一周的课程。这一次，你将成为整个课程的主人公。我们会一起走进几个熟悉的生活场景，看看当查询冲动出现时，你可以怎样回应自己。</div>
+<p>不需要追求完美答案，也不需要强迫自己不再查询。我们要练习的是：在不确定出现时，拥有更多自主选择的空间。</p>
+<button onclick="go(1)">进入我的情境体验 →</button>
 </section>
 
-<section class="page hidden" id="p1">
-<h2>01 · 回顾：你是否经历过这样的时刻？</h2>
-<p>身体出现一点异常，你拿起手机搜索。看完一个答案，又想搜索第二个、第三个。短暂安心之后，新的担忧又出现了。</p>
-<div class="character">🤔</div>
-<div class="guide">请想一想：过去一段时间，哪些情境最容易让你产生反复查询健康信息的冲动？</div>
-<div class="options" id="scenes">
-<div class="option" onclick="toggle(this)">🌙 深夜独处、身体不适时</div>
-<div class="option" onclick="toggle(this)">💓 突然感受到身体变化时</div>
-<div class="option" onclick="toggle(this)">📚 考试、工作压力较大时</div>
-<div class="option" onclick="toggle(this)">📱 看到疾病相关信息时</div>
-<div class="option" onclick="toggle(this)">😟 得到检查结果或答案后仍不放心</div>
-<div class="option" onclick="toggle(this)">✏️ 其他个人情境</div>
+<!-- 场景一 -->
+<section class="page" id="p1">
+<div class="eyebrow">SCENE 01 · 深夜时刻</div>
+<h2>夜深了，你又拿起了手机。</h2>
+<p>晚上11点半，你已经躺在床上。突然，你感觉身体有些不舒服。你翻了个身，打开手机，在搜索框输入了一个疾病关键词。</p>
+<div class="scene night">
+<div class="moon"></div><div class="window"></div><div class="bed"></div>
+<div class="person"><div class="hair"></div><div class="head"></div><div class="bodyshape"></div></div>
+<div class="phone"></div>
+<div class="scene-label">23:30 · 卧室</div>
 </div>
-</section>
-
-<section class="page hidden" id="p2">
-<h2>02 · 认识你的查询冲动</h2>
-<p>网络疑病并不意味着不能查询健康信息。真正需要关注的是：查询是否变得难以控制，是否不断增加担忧，是否影响正常生活。</p>
-<div class="guide">
-<strong>试着记住这个过程：</strong><br>
-身体感受或健康信息刺激 → 担忧与威胁监控 → 反复查询和求证 → 短暂安心 → 焦虑再次出现。
+<div class="guide">此刻，你可能很想马上找到一个确定的答案。先停一停，感受一下：是什么推动着你继续搜索？</div>
+<p><strong>如果是你，你会怎么做？</strong></p>
+<div class="options">
+<div class="option" onclick="choose(this,1)">A. 继续搜索，换不同关键词，直到找到让我安心的答案。</div>
+<div class="option" onclick="choose(this,2)">B. 暂停一下，觉察自己的担忧和查询冲动，再决定下一步。</div>
 </div>
-<h3>当你想再次搜索时，可以先暂停。</h3>
-<div class="character" id="pauseEmoji">⏳</div>
-<p id="pauseText">给自己一点时间，不急着打开搜索页面。</p>
-<button onclick="pauseAction()">开始一次30秒暂停练习</button>
+<div class="feedback" id="f1"></div>
 </section>
 
-<section class="page hidden" id="p3">
-<h2>03 · 怎样才是合理查询？</h2>
-<p>我们不是要禁止查询，而是学习区分有目的的信息获取与被焦虑推动的反复搜索。</p>
-<div class="result">
-<strong>🟢 可以考虑查询</strong><br>
-有明确的信息需求；选择正规医疗机构或权威卫生部门的信息；带着具体问题查找；获得所需信息后停止。<br><br>
-<strong>🔴 需要暂停反思</strong><br>
-反复更换关键词；不断寻找最坏结果；反复求证同一个问题；查询后焦虑越来越强。
+<!-- 场景二 -->
+<section class="page" id="p2">
+<div class="eyebrow">SCENE 02 · 身体感受</div>
+<h2>一个突然出现的身体信号。</h2>
+<p>你正在做自己的事情，突然注意到心跳似乎变快了。你开始留意身体的每一个细微变化，注意力越来越难以离开它。</p>
+<div class="scene day">
+<div class="heart">💗</div>
+<div class="scene-label">日常生活 · 突然的身体感受</div>
 </div>
-<div class="guide">请记住：如果出现严重、突发或持续加重的症状，不要依靠网页课程判断病情，应及时寻求专业医疗帮助。</div>
-</section>
-
-<section class="page hidden" id="p4">
-<h2>04 · 制定你的个人查询协议</h2>
-<p>下面请根据自己的真实情况填写。这份协议不是限制你获取健康信息，而是帮助你在焦虑出现时拥有更清晰的行动方向。</p>
-<label>我的高危场景是什么？</label>
-<textarea id="risk" placeholder="例如：深夜独处时，突然感觉心跳加快……"></textarea>
-<label>当我产生反复查询冲动时，我准备怎么做？</label>
-<textarea id="action" placeholder="例如：先暂停，离开搜索页面，做几次缓慢呼吸……"></textarea>
-<label>如果确实需要查询，我会选择什么信息来源？</label>
-<textarea id="source" placeholder="例如：正规医院、政府卫生部门、专业医生……"></textarea>
-<label>什么情况下我会停止搜索？</label>
-<textarea id="stop" placeholder="例如：已经获得明确的信息，不再反复更换关键词……"></textarea>
-<label>什么情况下我会寻求专业医疗帮助？</label>
-<textarea id="doctor" placeholder="例如：症状严重、持续加重或出现紧急危险信号时……"></textarea>
-</section>
-
-<section class="page hidden" id="p5">
-<h2>05 · 情景演练：下一次，你会怎么做？</h2>
-<p>现在想象一下：晚上11点，你突然感到身体有些不舒服，脑海中出现一个念头：“会不会是某种严重疾病？要不要再搜索一下？”</p>
-<div class="character">🌙</div>
-<div class="guide">你最愿意采取哪种行动？</div>
-<div class="options" id="choices">
-<div class="option" onclick="answer(this,false)">A. 立即搜索多个疾病关键词，直到找到让我放心的答案。</div>
-<div class="option" onclick="answer(this,true)">B. 先暂停，观察自己的查询冲动，再判断是否有实际的信息需求。</div>
-<div class="option" onclick="answer(this,false)">C. 不管出现什么症状，都绝对不再查询，也不就医。</div>
+<div class="guide">身体感受本身不等于危险。但当注意力持续聚焦于身体时，担忧可能进一步增强。</div>
+<p><strong>此时，你更愿意尝试哪种方式？</strong></p>
+<div class="options">
+<div class="option" onclick="choose(this,3)">A. 不断检查心跳和身体变化，并搜索各种可能的原因。</div>
+<div class="option" onclick="choose(this,4)">B. 先识别自己正在担忧，不急于反复监测，同时留意是否需要专业评估。</div>
 </div>
-<p id="feedback"></p>
+<div class="feedback" id="f2"></div>
 </section>
 
-<section class="page hidden" id="p6">
-<h2>06 · 生成你的个人协议</h2>
-<div class="character">🌳</div>
-<p>你已经完成了个人计划。请检查以下内容，生成并保存属于自己的网络健康信息查询协议。</p>
-<div class="result" id="summary"></div>
-<button onclick="downloadProtocol()">⬇ 下载我的个人协议</button>
-<div class="guide">最后，给未来的自己一个提醒：我可以关注健康，但不必让每一次不确定都变成一次无休止的搜索。</div>
-<h3>七天行动打卡</h3>
+<!-- 场景三 -->
+<section class="page" id="p3">
+<div class="eyebrow">SCENE 03 · 压力时期</div>
+<h2>事情很多，你却忍不住搜索。</h2>
+<p>临近考试或工作任务繁重时，你感到疲惫。一个小小的身体变化，也可能让你开始担心。你打开网页，想通过搜索获得确定感。</p>
+<div class="scene study">
+<div class="lamp">💡</div>
+<div class="desk"></div>
+<div class="books">📚</div>
+<div class="student">🧑‍🎓</div>
+<div class="scene-label">压力时期 · 深夜书桌</div>
+</div>
+<div class="guide">有时，查询冲动不只与身体感受有关，也可能与压力、疲惫和不确定感交织在一起。</div>
+<p><strong>你准备如何回应？</strong></p>
+<div class="options">
+<div class="option" onclick="choose(this,5)">A. 暂时放下手头任务，反复搜索，直到完全放心。</div>
+<div class="option" onclick="choose(this,6)">B. 识别压力和担忧，先照顾当下状态；确有信息需求时再进行有目的的查询。</div>
+</div>
+<div class="feedback" id="f3"></div>
+</section>
+
+<!-- 协议 -->
+<section class="page" id="p4">
+<div class="eyebrow">MY PERSONAL PLAN</div>
+<h2>把刚才的体验，变成自己的行动计划。</h2>
+<p>接下来，请结合自己的真实经历，填写一份个人网络健康信息查询协议。</p>
+<label>① 哪些情境最容易触发我的查询冲动？</label>
+<textarea id="risk" placeholder="例如：深夜独处、身体突然出现变化、考试压力较大时……"></textarea>
+<label>② 当我想反复搜索时，我准备先做什么？</label>
+<textarea id="action" placeholder="例如：暂停片刻，觉察担忧，离开搜索页面，做一次注意力转换……"></textarea>
+<label>③ 如果确实需要查询，我会选择哪些信息来源？</label>
+<textarea id="source" placeholder="例如：正规医院、政府卫生部门、专业医生提供的信息……"></textarea>
+<label>④ 什么情况下我会停止反复搜索？</label>
+<textarea id="stop" placeholder="例如：已经获得所需信息，不再反复更换关键词寻求绝对确定……"></textarea>
+<label>⑤ 什么情况下我会寻求专业医疗帮助？</label>
+<textarea id="doctor" placeholder="例如：症状严重、持续或加重，或出现紧急危险信号时……"></textarea>
+<div class="guide">提醒自己：合理查询不是完全不查询。出现需要医疗评估的症状时，应及时咨询专业医务人员，紧急情况应寻求急救帮助。</div>
+<button onclick="makePlan()">生成我的协议预览</button>
+<div class="feedback" id="planPreview"></div>
+</section>
+
+<!-- 完成 -->
+<section class="page" id="p5">
+<div class="center">
+<div class="bigicon">🌳</div>
+<div class="eyebrow">MY NEXT SEVEN DAYS</div>
+<h2>你的个人协议已经准备好了。</h2>
+<p>改变不是一次完成的。接下来七天，你可以在真实生活中逐步练习。</p>
+</div>
+<div class="result" id="finalPlan"></div>
+<h3>七天行动回顾</h3>
+<p>每当你完成一次协议练习，可以点亮一天。</p>
 <div class="options" id="days"></div>
-<p class="small">完成打卡可以帮助你回顾行动过程，不代表医学诊断或治疗效果。</p>
+<button onclick="downloadPlan()">⬇ 保存我的个人协议</button>
+<div class="guide">请记住：你不必消除所有不确定感。你可以学习在不确定中做出更有意识的选择。</div>
 </section>
 
 <div class="actions">
-<button class="secondary" id="prev" onclick="move(-1)" style="display:none">上一页</button>
-<button id="next" onclick="move(1)">开始学习 →</button>
+<button class="light" id="back" onclick="go(page-1)" style="display:none">← 上一步</button>
+<button id="next" onclick="nextPage()">下一步 →</button>
 </div>
 </div>
-</div>
-<footer>个人学习工具 · 不能替代专业医疗评估</footer>
+</main>
+<footer>第六周互动课程 · 个人学习工具 · 不能替代专业医疗评估</footer>
 
 <script>
 let page=0;
-const total=7;
-function show(){
- document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('hidden',i!==page));
- document.getElementById('bar').style.width=(page/(total-1)*100)+'%';
- document.getElementById('stepText').innerText=`第 ${page+1} / ${total} 关`;
- document.getElementById('prev').style.display=page===0?'none':'block';
- document.getElementById('next').innerText=page===total-1?'重新查看首页':'下一步 →';
- if(page===6) makeSummary();
+let answers={};
+let planText="";
+function go(n){
+ page=Math.max(0,Math.min(5,n));
+ document.querySelectorAll('.page').forEach((el,i)=>el.classList.toggle('active',i===page));
+ document.getElementById('bar').style.width=(page/5*100)+'%';
+ document.getElementById('step').innerText=String(page+1).padStart(2,'0')+' / 06';
+ document.getElementById('back').style.display=page===0?'none':'inline-block';
+ document.getElementById('next').style.display=page===5?'none':'inline-block';
+ if(page===5) finishPlan();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-function move(n){
- if(page===total-1&&n===1){page=0;show();return}
- page=Math.max(0,Math.min(total-1,page+n));show();
+function nextPage(){
+ if(page===4){makePlan()}
+ go(page+1);
 }
-function toggle(el){el.classList.toggle('selected')}
-function speak(){
- const text=document.querySelector('.page:not(.hidden)').innerText;
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text);
-  u.lang='zh-CN';speechSynthesis.speak(u);
- }else alert('当前浏览器暂不支持语音朗读');
+function choose(el,id){
+ let box=el.parentElement;
+ box.querySelectorAll('.option').forEach(x=>x.classList.remove('chosen'));
+ el.classList.add('chosen');
+ answers[page]=id;
+ let messages={
+  1:'你可能会在短时间内获得一些信息，但不断更换关键词、反复寻找确定答案，也可能让担忧持续下去。可以试着问问自己：我是在获取必要信息，还是在寻求无法保证的绝对确定？',
+  2:'这是一次有意识的暂停。你没有强迫自己不查询，而是先觉察担忧和冲动，再判断是否存在实际的信息需求。',
+  3:'反复监测和搜索可能让注意力更加集中在身体威胁上。试着识别自己正在经历的担忧，而不是自动跟随每一个念头。',
+  4:'很好。觉察担忧、减少自动化的反复监测，可以帮助你重新获得选择空间。如果症状需要医学评估，仍应及时求助。',
+  5:'压力可能使你更难从担忧中抽离。反复搜索未必能解决压力，也可能占用休息和学习时间。',
+  6:'这是更有计划的回应：先识别压力，再决定是否有明确的信息需求。你可以照顾自己的状态，也可以在必要时获取可靠信息。'
+ };
+ let f=document.getElementById('f'+page);
+ f.innerText=messages[id];
+ f.classList.add('show');
 }
-function pauseAction(){
- let t=30;
- const b=document.querySelector('#p2 button');
- b.disabled=true;
- const timer=setInterval(()=>{
-  t--;document.getElementById('pauseText').innerText=`暂停练习中……还剩 ${t} 秒。把注意力轻轻带回当下。`;
-  if(t<=0){clearInterval(timer);b.disabled=false;document.getElementById('pauseText').innerText='练习完成。现在，你可以重新决定是否真的需要查询。';}
- },1000);
+function makePlan(){
+ let names=[['高危场景','risk'],['冲动应对','action'],['信息来源','source'],['停止搜索条件','stop'],['寻求医疗帮助条件','doctor']];
+ planText='我的个人网络健康信息查询协议\n\n'+names.map(x=>x[0]+'：'+(document.getElementById(x[1]).value.trim()||'待补充')).join('\n\n');
+ let preview=document.getElementById('planPreview');
+ preview.innerHTML='<strong>协议预览已生成。</strong><br>'+names.map(x=>'<b>'+x[0]+'：</b>'+safe(document.getElementById(x[1]).value||'待补充')).join('<br><br>');
+ preview.classList.add('show');
 }
-function answer(el,good){
- document.querySelectorAll('#choices .option').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
- document.getElementById('feedback').innerText=good?
- '✓ 很好！暂停并觉察冲动，有助于打破自动化的反复查询。但若症状需要医疗评估，应及时就医。':
- '再想一想：我们既不需要被焦虑推动着反复搜索，也不应该因为课程而拒绝必要的医疗帮助。';
-}
-function makeSummary(){
- const fields=[['高危场景','risk'],['冲动应对','action'],['信息来源','source'],['停止搜索的条件','stop'],['寻求医疗帮助的条件','doctor']];
- document.getElementById('summary').innerHTML=fields.map(([name,id])=>`<strong>${name}：</strong>${escapeHTML(document.getElementById(id).value||'尚未填写')}<br><br>`).join('');
- const days=document.getElementById('days');
- if(!days.children.length){
+function finishPlan(){
+ makePlan();
+ document.getElementById('finalPlan').innerHTML=planText.split('\n\n').slice(1).map(x=>safe(x)).join('<br><br>');
+ let d=document.getElementById('days');
+ if(!d.children.length){
   for(let i=1;i<=7;i++){
-   let d=document.createElement('label');
-   d.className='option';d.innerHTML=`<input type="checkbox" style="width:auto;margin:0 8px 0 0">第 ${i} 天：回顾并练习我的协议`;
-   days.appendChild(d);
+   let el=document.createElement('div');
+   el.className='option';
+   el.innerHTML='<label><input type="checkbox" style="width:auto;margin-right:8px">第 '+i+' 天 · 我练习了一次</label>';
+   d.appendChild(el);
   }
  }
 }
-function escapeHTML(s){
+function safe(s){
  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function downloadProtocol(){
- const fields=[['高危场景','risk'],['冲动应对','action'],['信息来源','source'],['停止搜索的条件','stop'],['寻求医疗帮助的条件','doctor']];
- let content='我的个人网络健康信息查询协议\n\n'+fields.map(([n,id])=>n+'：'+(document.getElementById(id).value||'尚未填写')).join('\n\n');
- let blob=new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='我的个人健康信息查询协议.txt';a.click();URL.revokeObjectURL(a.href);
+function downloadPlan(){
+ makePlan();
+ let blob=new Blob(['\ufeff'+planText],{type:'text/plain;charset=utf-8'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='我的个人网络健康信息查询协议.txt';
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
-show();
+function readPage(){
+ if(!('speechSynthesis' in window)){alert('当前浏览器暂不支持语音朗读');return}
+ speechSynthesis.cancel();
+ let text=document.querySelector('.page.active').innerText;
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='zh-CN';
+ speechSynthesis.speak(u);
+}
+go(0);
 </script>
 </body>
 </html>
